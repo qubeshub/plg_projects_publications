@@ -752,6 +752,12 @@ class plgProjectsPublications extends \Hubzero\Plugin\Plugin
 	 */
 	public function saveDraft()
 	{
+		// Check for request forgeries (the remove buttons post the token)
+		if ($this->_task == 'deleteitem')
+		{
+			Request::checkToken();
+		}
+
 		// Incoming
 		$pid     = $this->_pid ? $this->_pid : Request::getInt('pid', 0);
 		$vid     = Request::getInt('vid', 0);
